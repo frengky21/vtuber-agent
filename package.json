@@ -1,0 +1,42 @@
+{
+    "name":  "vtuber-agent",
+    "description":  "VTuber pixel-art Ninite: mode Manual dan Agent AI",
+    "main":  "out/main/index.js",
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "MIT",
+    "dependencies":  {
+                         "lucide-react":  "^1.94.0",
+                         "react":  "^19.3.1",
+                         "react-dom":  "^19.3.1"
+                     },
+    "devDependencies":  {
+                            "@types/node":  "^26.6.12",
+                            "@types/react":  "^19.3.4",
+                            "@types/react-dom":  "^19.3.0",
+                            "@vitejs/plugin-react":  "^6.3.1",
+                            "electron":  "^45.8.2",
+                            "electron-builder":  "^26.18.0",
+                            "electron-vite":  "^6.0.0",
+                            "typescript":  "^7.1.2",
+                            "vite":  "^8.4.4",
+                            "vitest":  "^5.1.2"
+                        },
+    "scripts":  {
+                    "dev":  "electron-vite dev",
+                    "build":  "electron-vite build",
+                    "typecheck":  "tsc --noEmit",
+                    "test":  "vitest run",
+                    "dist":  "electron-vite build \u0026\u0026 electron-builder --win --publish never"
+                },
+    "version":  "0.1.0",
+    "pnpm":  {
+                 "onlyBuiltDependencies":  [
+                                               "electron",
+                                               "electron-winstaller",
+                                               "esbuild"
+                                           ]
+             }
+}
