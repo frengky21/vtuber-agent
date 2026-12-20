@@ -1,15 +1,14 @@
 import { Mic, MicOff, Bot } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { resolveHotkey } from '@core/hotkeys'
 import {
   ACTION_DURATION_MS,
   ACTION_LABEL,
   ACTIONS,
-  MOOD_LABEL,
-  MOODS,
-  type Action,
-  type Mood
-} from '@core/types'
+  type Action
+} from '@core/actions'
+import { MOODS, type Mood } from '@core/face'
+import { ACTION_KEY_LABEL, MOOD_KEY_LABEL, resolveHotkey } from '@core/hotkeys'
+import { MOOD_LABEL } from '@core/types'
 import { Avatar } from './Avatar'
 import { useMic } from './useMic'
 
@@ -86,7 +85,7 @@ export function App() {
 
         <h2>Mood</h2>
         <div className="grid">
-          {MOODS.map((m, i) => (
+          {MOODS.map((m) => (
             <button
               key={m}
               type="button"
@@ -94,16 +93,16 @@ export function App() {
               aria-pressed={m === mood}
               onClick={() => setMood(m)}
             >
-              <kbd>{i + 1}</kbd> {MOOD_LABEL[m]}
+              <kbd>{MOOD_KEY_LABEL[m]}</kbd> {MOOD_LABEL[m]}
             </button>
           ))}
         </div>
 
         <h2>Aksi</h2>
         <div className="grid">
-          {ACTIONS.map((a, i) => (
+          {ACTIONS.map((a) => (
             <button key={a} type="button" className="btn" onClick={() => runAction(a)}>
-              <kbd>{'QWE'[i]}</kbd> {ACTION_LABEL[a]}
+              <kbd>{ACTION_KEY_LABEL[a]}</kbd> {ACTION_LABEL[a]}
             </button>
           ))}
         </div>

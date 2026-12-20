@@ -15,3 +15,9 @@ Thumbs.db
 .idea/
 
 out/
+
+shot*.png
+scratch-*.png
+shot.log
+err.txt
+out.txt

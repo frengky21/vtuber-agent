@@ -9,6 +9,6 @@ export default defineConfig({
     root: resolve('src/renderer'),
     resolve: { alias: { '@core': resolve('src/core') } },
     plugins: [react()],
-    build: { rollupOptions: { input: resolve('src/renderer/index.html') } }
+    build: { rollupOptions: { input: { index: resolve('src/renderer/index.html'), sheet: resolve('src/renderer/sheet.html') } } }
   }
 })

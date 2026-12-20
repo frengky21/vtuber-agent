@@ -33,7 +33,7 @@ describe('createSpeechDetector', () => {
 
 describe('resolveHotkey', () => {
   it('memetakan mood dan aksi', () => {
-    expect(resolveHotkey('3')).toEqual({ type: 'mood', mood: 'shy' })
+    expect(resolveHotkey('4')).toEqual({ type: 'mood', mood: 'shy' })
     expect(resolveHotkey('Q')).toEqual({ type: 'action', action: 'wave' })
     expect(resolveHotkey('z')).toBeNull()
   })
