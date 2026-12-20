@@ -101,6 +101,7 @@ body {
   min-height: var(--ctl-md); padding: 0 14px; border-radius: 10px;
   border: 1.5px solid var(--surface-2); background: var(--surface); color: var(--text);
   font: inherit; cursor: pointer; transition: transform 120ms, border-color 120ms, background 120ms;
+  white-space: nowrap; min-width: 0;
 }
 .btn:hover:not(:disabled) { border-color: var(--orange-soft); }
 .btn:active:not(:disabled) { transform: scale(0.97); }
