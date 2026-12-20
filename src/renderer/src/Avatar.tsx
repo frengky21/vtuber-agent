@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ACTION_DEFS, type Action } from '@core/actions'
+import { ACTION_DEFS, resolveFrames, type Action } from '@core/actions'
 import { composeFrame } from '@core/compose'
 import { faceLayers, type Mood } from '@core/face'
 import { GRID } from '@core/pixelart'
-import { loadBase, SPRITE_SRC } from './sprite'
+import { loadAssets, type Assets } from './sprite'
 
 interface Props {
   mood: Mood
@@ -15,29 +15,28 @@ interface Props {
 
 export function Avatar({ mood, action, speaking, level }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const baseRef = useRef<Uint8ClampedArray | null>(null)
+  const assetsRef = useRef<Assets | null>(null)
   const [ready, setReady] = useState<'loading' | 'ok' | 'error'>('loading')
   const [blinking, setBlinking] = useState(false)
   const [mouthOpen, setMouthOpen] = useState(false)
   const [frame, setFrame] = useState(0)
 
-  // Muat sprite sekali.
+  // Muat sprite dan layer tangan sekali.
   useEffect(() => {
     let cancelled = false
-    const img = new Image()
-    img.onload = () => {
-      if (cancelled) return
-      baseRef.current = loadBase(img)
-      setReady('ok')
-    }
-    img.onerror = () => !cancelled && setReady('error')
-    img.src = SPRITE_SRC
+    loadAssets()
+      .then((a) => {
+        if (cancelled) return
+        assetsRef.current = a
+        setReady('ok')
+      })
+      .catch(() => !cancelled && setReady('error'))
     return () => {
       cancelled = true
     }
   }, [])
 
-  // Kedip acak 2.5â€“5.5 dtk, sekali 140 ms. Timer dibersihkan saat unmount.
+  // Kedip acak 2.5Ã¢â‚¬â€œ5.5 dtk, sekali 140 ms. Timer dibersihkan saat unmount.
   useEffect(() => {
     let t1 = 0
     let t2 = 0
@@ -73,24 +72,26 @@ export function Avatar({ mood, action, speaking, level }: Props) {
     setFrame(0)
     if (!action) return
     const def = ACTION_DEFS[action]
-    if (def.frames.length < 2) return
-    const id = window.setInterval(() => setFrame((f) => (f + 1) % def.frames.length), 1000 / def.fps)
+    const count = def.sprites?.length ?? def.frames.length
+    if (count < 2) return
+    const id = window.setInterval(() => setFrame((f) => (f + 1) % count), 1000 / def.fps)
     return () => window.clearInterval(id)
   }, [action])
 
   // Gambar ulang saat state berubah.
   useEffect(() => {
-    const base = baseRef.current
+    const assets = assetsRef.current
     const canvas = canvasRef.current
-    if (ready !== 'ok' || !base || !canvas) return
+    if (ready !== 'ok' || !assets || !canvas) return
     const def = action ? ACTION_DEFS[action] : null
+    const frames = def ? resolveFrames(def, assets.layers) : null
     const layers = [
       ...faceLayers(mood, { talking: mouthOpen, blinking: blinking || !!def?.forceBlink }),
-      ...(def ? def.frames[frame % def.frames.length] : [])
+      ...(frames ? frames[frame % frames.length] : [])
     ]
     const ctx = canvas.getContext('2d')!
     const img = ctx.createImageData(GRID, GRID)
-    composeFrame(base, img.data, layers)
+    composeFrame(assets.base, img.data, layers)
     ctx.putImageData(img, 0, 0)
   }, [ready, mood, action, frame, blinking, mouthOpen])
 

@@ -33,7 +33,15 @@ const PAW_COVER: PixelMap = [
   'osssssssssso', 'osssssssssso', 'osssssssssso', '.oooooooooo.'
 ]
 
+export interface SpriteFrame {
+  key: string
+  dx?: number
+  dy?: number
+}
+
 export interface ActionDef {
+  /** Frame dari layer gambar (lebih diutamakan bila tersedia di pustaka layer). */
+  sprites?: SpriteFrame[]
   /** Setiap frame = daftar piksel di atas wajah. Dimainkan berulang sesuai `fps`. */
   frames: Pixel[][]
   fps: number
@@ -41,6 +49,16 @@ export interface ActionDef {
   forceBlink?: boolean
   /** Kelas CSS gerak seluruh badan (kaku/stop-motion). */
   motion?: 'nod' | 'shake'
+}
+
+/** Pilih frame final: layer gambar bila ada, jika tidak pakai gambar piksel prosedural. */
+export function resolveFrames(def: ActionDef, lib: Record<string, Pixel[]>): Pixel[][] {
+  if (def.sprites && def.sprites.every((s) => s.key in lib)) {
+    return def.sprites.map((s) =>
+      lib[s.key].map((p) => ({ ...p, x: p.x + (s.dx ?? 0), y: p.y + (s.dy ?? 0) }))
+    )
+  }
+  return def.frames
 }
 
 export const ACTIONS = [
@@ -54,8 +72,13 @@ const wave = (dx: number): Pixel[] => [
 ]
 
 export const ACTION_DEFS: Record<Action, ActionDef> = {
-  wave: { frames: [wave(0), wave(3)], fps: 5 },
+  wave: {
+    sprites: [{ key: 'wave_a', dx: 3 }, { key: 'wave_b', dx: 3 }],
+    frames: [wave(0), wave(3)],
+    fps: 5
+  },
   point: {
+    sprites: [{ key: 'point' }, { key: 'point', dy: -2 }],
     frames: [
       [...sleeve(64, 58, 11, 38, 0.2), ...mapToPixels(PAW_POINT, 64, 48, false)],
       [...sleeve(64, 58, 11, 38, 0.2), ...mapToPixels(PAW_POINT, 64, 45, false)]
@@ -83,6 +106,7 @@ export const ACTION_DEFS: Record<Action, ActionDef> = {
     fps: 3
   },
   peace: {
+    sprites: [{ key: 'peace' }, { key: 'peace', dy: -2 }],
     frames: [0, 2].map((dy) => [
       ...sleeve(66, 54, 11, 42, 0.2),
       ...mapToPixels(PAW_PEACE, 66, 44 - dy, false)

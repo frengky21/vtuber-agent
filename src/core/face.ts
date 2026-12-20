@@ -1,16 +1,16 @@
 import { mapToPixels, type Pixel, type PixelMap } from './pixelart'
 
 /**
- * Koordinat pada grid 96x96 (sprite dasar). Mata kiri/kanan diukur dari tengah wajah (xÃ¢â€°Ë†48).
+ * Koordinat pada grid 96x96 (sprite dasar). Mata kiri/kanan diukur dari tengah wajah (xÃƒÂ¢Ã¢â‚¬Â°Ã‹â€ 48).
  * Semua layer wajah `masked`: hanya tergambar di atas kulit, jadi poni & rambut tidak tertimpa.
  */
-const EYE_L = { x: 36, y: 38 }
-const EYE_R = { x: 52, y: 38 }
-const BROW_L = { x: 36, y: 34 }
-const BROW_R = { x: 52, y: 34 }
+const EYE_L = { x: 38, y: 38 }
+const EYE_R = { x: 50, y: 38 }
+const BROW_L = { x: 38, y: 34 }
+const BROW_R = { x: 50, y: 34 }
 const MOUTH = { x: 46, y: 51 }
-const CHEEK_L = { x: 35, y: 45 }
-const CHEEK_R = { x: 55, y: 45 }
+const CHEEK_L = { x: 37, y: 45 }
+const CHEEK_R = { x: 54, y: 45 }
 
 /* ---------- Mata (7x6). Sisi kanan = cermin sisi kiri. ---------- */
 export const EYES = {
