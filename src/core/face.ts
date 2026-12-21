@@ -1,29 +1,30 @@
 import { mapToPixels, type Pixel, type PixelMap } from './pixelart'
 
 /**
- * Koordinat pada grid 96x96 (sprite dasar). Mata kiri/kanan diukur dari tengah wajah (xÃƒÂ¢Ã¢â‚¬Â°Ã‹â€ 48).
+ * Koordinat pada grid 96x96 (sprite dasar). Mata kiri/kanan diukur dari tengah wajah (xÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â°ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â 48).
  * Semua layer wajah `masked`: hanya tergambar di atas kulit, jadi poni & rambut tidak tertimpa.
  */
-const EYE_L = { x: 38, y: 38 }
-const EYE_R = { x: 50, y: 38 }
-const BROW_L = { x: 38, y: 34 }
-const BROW_R = { x: 50, y: 34 }
-const MOUTH = { x: 46, y: 51 }
-const CHEEK_L = { x: 37, y: 45 }
-const CHEEK_R = { x: 54, y: 45 }
+const EYE_L = { x: 38, y: 41 }
+const EYE_R = { x: 50, y: 41 }
+const BROW_L = { x: 38, y: 37 }
+const BROW_R = { x: 50, y: 37 }
+const MOUTH = { x: 46, y: 52 }
+const CHEEK_L = { x: 37, y: 47 }
+const CHEEK_R = { x: 54, y: 47 }
 
 /* ---------- Mata (7x6). Sisi kanan = cermin sisi kiri. ---------- */
 export const EYES = {
-  open: ['.ooooo.', 'oiiiiio', 'oiwiiio', 'oiiiiio', '.ojjjo.', '..ooo..'],
-  closed: ['.......', '.......', '.......', 'ooooooo', '.......', '.......'],
+  // Gaya baru: kelopak atas tebal, iris besar, dua kilau, tanpa bulu mata lentik.
+  open: ['ooooooo', 'oiwwiio', 'oiwiiio', 'oiiiiwo', '.ojjjo.', '.......'],
+  closed: ['.......', '.......', 'ooooooo', '.o...o.', '.......', '.......'],
   happy: ['.......', '..ooo..', '.o...o.', 'o.....o', '.......', '.......'],
-  wide: ['..ooo..', '.owwwo.', 'owiiiwo', 'owiiiwo', '.owwwo.', '..ooo..'],
+  wide: ['.ooooo.', 'owwwwwo', 'owiiiwo', 'oiiiiio', 'owiiiwo', '.ooooo.'],
   sleepy: ['.......', 'ooooooo', 'oiiiiio', '.ojjjo.', '.......', '.......'],
-  smug: ['.......', '.ooooo.', 'oiiiiio', '.ojjjo.', '.......', '.......'],
+  smug: ['ooooooo', 'ooiiioo', 'oiiiiio', '.ojjjo.', '.......', '.......'],
   squint: ['o......', '.oo....', '...oo..', '.oo....', 'o......', '.......'],
-  side: ['.ooooo.', 'owiiiio', 'owiiiio', 'oiiiiio', '.ojjjo.', '..ooo..'],
-  up: ['.ooooo.', 'oiiiiio', 'oiwiiio', 'owwwwwo', '.owwwo.', '..ooo..'],
-  teary: ['.ooooo.', 'oiwwiio', 'owiwiio', 'oiiiiio', '.ojjjo.', '..ooo..'],
+  side: ['ooooooo', 'oiiwwio', 'oiiwiio', 'oiiiiwo', '.ojjjo.', '.......'],
+  up: ['ooooooo', 'oiwwiio', 'oiwiiio', 'owiiiwo', '.owwwo.', '.......'],
+  teary: ['ooooooo', 'oiwwiio', 'owiwiio', 'oiiiiwo', '.owwwo.', '..ooo..'],
   dizzy: ['ooooooo', 'o.....o', 'o.ooo.o', 'o.o.o.o', 'o.ooooo', 'ooooooo']
 } as const satisfies Record<string, PixelMap>
 export type EyeKind = keyof typeof EYES
@@ -90,7 +91,7 @@ export const FACES: Record<Mood, Face> = {
   smug: { eyes: 'smug', brows: 'raised', mouth: 'cat', mouthTalk: 'talk', blink: 'closed', extras: [] }
 }
 
-const BLUSH: PixelMap = ['bbbbb', '.bbb.']
+const BLUSH: PixelMap = ['bbbbbb', '.bbbb.']
 const BLUSH_STRONG: PixelMap = ['bbbbbb', 'bbbbbb', '.bbbb.']
 const TEARS: PixelMap = ['t', 't', 't', 't', 't', 'tt']
 const SWEAT: PixelMap = ['.t.', 'ttt', 'ttt', '.t.']
